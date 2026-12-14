@@ -72,6 +72,9 @@ const translations = {
             sourceCode: "Code source",
             more: "Voir plus de projets",
             featured: "En vedette",
+            empty: "Aucun projet à afficher pour le moment.",
+            error: "Impossible de charger les projets pour le moment.",
+            retry: "Réessayer",
             categories: {
                 all: "Tous",
                 frontend: "Frontend",
@@ -93,52 +96,6 @@ const translations = {
                 ctaAction: "Discutons de votre projet",
                 backHome: "Retour à l'accueil",
             },
-            items: [
-                {
-                    title: "Mon portefolio",
-                    description:
-                        "Réalisé avec React, Tailwind CSS et Vite, ce projet met en avant mes compétences en développement web et ma passion pour la création de sites modernes et réactifs.",
-                },
-                {
-                    title: "Landing page",
-                    description: "Un projet de landing page réalisé avec React, Tailwind CSS et Python.",
-                },
-                {
-                    title: "Gestion de stock",
-                    description:
-                        "Application de gestion d'inventaire avec suivi des entrées/sorties, recherche avancée et exports. Un CRUD complet pensé pour être simple et efficace.",
-                },
-                {
-                    title: "Boutique e-commerce",
-                    description:
-                        "Plateforme de vente en ligne avec catalogue, panier et paiement. Mise en pratique du frontend React et d'une API Node.js reliée à MySQL.",
-                },
-                {
-                    title: "API REST Express",
-                    description:
-                        "API REST complète avec authentification JWT, validation des données et documentation des routes. Une exploration des bonnes pratiques backend.",
-                },
-                {
-                    title: "Chat temps réel",
-                    description:
-                        "Application de messagerie instantanée avec salons publics et privés. Une introduction au temps réel avec Socket.IO et Node.js.",
-                },
-                {
-                    title: "Tracker de tâches",
-                    description:
-                        "Application de productivité avec kanban, catégories et suivi de progression. Un focus sur l'expérience utilisateur et les animations.",
-                },
-                {
-                    title: "Dashboard admin",
-                    description:
-                        "Tableau de bord analytique avec graphiques, filtres et vue responsive. Un exercice d'interface dense et lisible.",
-                },
-                {
-                    title: "App mobile Flutter",
-                    description:
-                        "Application mobile multiplateforme avec navigation fluide et thème sombre. Une première production avec Flutter et Dart.",
-                },
-            ],
         },
         experience: {
             eyebrow: "Parcours & expériences",
@@ -396,6 +353,9 @@ const translations = {
             sourceCode: "Source code",
             more: "View more projects",
             featured: "Featured",
+            empty: "No projects to display yet.",
+            error: "Unable to load the projects right now.",
+            retry: "Try again",
             categories: {
                 all: "All",
                 frontend: "Frontend",
@@ -416,52 +376,6 @@ const translations = {
                 ctaAction: "Let's discuss your project",
                 backHome: "Back to home",
             },
-            items: [
-                {
-                    title: "My portfolio",
-                    description:
-                        "Built with React, Tailwind CSS and Vite, this project highlights my web development skills and my interest in modern, responsive interfaces.",
-                },
-                {
-                    title: "Landing page",
-                    description: "A landing page project built with React, Tailwind CSS and Python.",
-                },
-                {
-                    title: "Stock management",
-                    description:
-                        "Inventory management app with stock in/out tracking, advanced search and exports. A complete CRUD designed to be simple and efficient.",
-                },
-                {
-                    title: "E-commerce store",
-                    description:
-                        "Online store with catalog, cart and checkout. A practical exercise combining a React frontend with a Node.js API connected to MySQL.",
-                },
-                {
-                    title: "Express REST API",
-                    description:
-                        "Complete REST API with JWT authentication, input validation and route documentation. An exploration of backend best practices.",
-                },
-                {
-                    title: "Realtime chat",
-                    description:
-                        "Instant messaging app with public and private rooms. An introduction to realtime development with Socket.IO and Node.js.",
-                },
-                {
-                    title: "Task tracker",
-                    description:
-                        "Productivity app with kanban board, categories and progress tracking. Focus on user experience and animations.",
-                },
-                {
-                    title: "Admin dashboard",
-                    description:
-                        "Analytics dashboard with charts, filters and a responsive layout. An exercise in dense, readable interface design.",
-                },
-                {
-                    title: "Flutter mobile app",
-                    description:
-                        "Cross-platform mobile app with smooth navigation and dark theme. A first production built with Flutter and Dart.",
-                },
-            ],
         },
         experience: {
             eyebrow: "Path & experience",

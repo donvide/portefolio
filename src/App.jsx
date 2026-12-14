@@ -12,6 +12,7 @@ import { LanguageProvider } from "@/i18n/LanguageContext";
 import { ThemeProvider } from "@/theme/ThemeContext";
 import { NotFound } from "@/sections/NotFound";
 import { ProjectsGallery } from "@/pages/ProjectsGallery";
+import { Admin } from "@/pages/Admin";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
@@ -61,6 +62,7 @@ function App() {
                         <Routes>
                             <Route path="/" element={<Home/>} />
                             <Route path="/projects" element={<ProjectsGallery/>} />
+                            <Route path="/admin" element={<Admin/>} />
                             <Route path="*" element={<NotFound/>} />
                         </Routes>
                     </div>

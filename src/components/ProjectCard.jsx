@@ -6,7 +6,7 @@ export const ProjectCard = ({ project, meta, labels }) => {
     return (
         <SpotlightCard className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card shadow-lg transition-colors duration-500 hover:border-primary/40 hover:shadow-2xl">
             <div className="relative overflow-hidden">
-                {project.mediaType === "image" && (
+                {project.mediaType === "image" && project.image && (
                     <img
                         src={project.image}
                         alt={meta.title}
@@ -18,7 +18,7 @@ export const ProjectCard = ({ project, meta, labels }) => {
                     />
                 )}
 
-                {project.mediaType === "video" && (
+                {project.mediaType === "video" && project.media && (
                     <video
                         src={project.media}
                         preload="metadata"

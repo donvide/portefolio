@@ -1,14 +1,16 @@
 import { AnimateBorderButton } from "@/components/AnimateBorderButton";
 import { ProjectCard } from "@/components/ProjectCard";
+import { ProjectCardSkeleton } from "@/components/ProjectCardSkeleton";
 import { StaggerGroup, StaggerItem } from "@/components/Reveal";
+import { useProjects } from "@/hooks/useProjects";
 import { useLanguage } from "@/i18n/useLanguage";
-import { projects } from "@/data/projects";
 import { motion as Motion } from "motion/react";
 
 const HIGHLIGHTED_COUNT = 4;
 
 export const Project = () => {
-    const { t } = useLanguage();
+    const { language, t } = useLanguage();
+    const { projects, isLoading, error, reload } = useProjects(language);
     const highlightedProjects = projects.slice(0, HIGHLIGHTED_COUNT);
 
     const labels = {
@@ -16,6 +18,49 @@ export const Project = () => {
         sourceCode: t.projects.sourceCode,
         featured: t.projects.featured,
     };
+
+    let content;
+
+    if (isLoading) {
+        content = (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8">
+                {Array.from({ length: HIGHLIGHTED_COUNT }).map((_, index) => (
+                    <ProjectCardSkeleton key={index} />
+                ))}
+            </div>
+        );
+    } else if (error) {
+        content = (
+            <div className="mx-auto max-w-xl rounded-xl border border-border bg-card p-8 text-center">
+                <p className="text-sm text-muted-foreground">{t.projects.error}</p>
+                <button
+                    type="button"
+                    onClick={reload}
+                    className="mt-4 inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-colors duration-300 hover:bg-primary/90"
+                >
+                    {t.projects.retry}
+                </button>
+            </div>
+        );
+    } else if (highlightedProjects.length === 0) {
+        content = <p className="text-center text-muted-foreground">{t.projects.empty}</p>;
+    } else {
+        content = (
+            <StaggerGroup className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8" stagger={0.15}>
+                {highlightedProjects.map((project) => (
+                    <StaggerItem key={project.id} y={40} className="h-full">
+                        <Motion.div
+                            whileHover={{ y: -8 }}
+                            transition={{ type: "spring", stiffness: 260, damping: 22 }}
+                            className="h-full"
+                        >
+                            <ProjectCard project={project} meta={project.meta} labels={labels} />
+                        </Motion.div>
+                    </StaggerItem>
+                ))}
+            </StaggerGroup>
+        );
+    }
 
     return (
         <section id="projects" className="relative overflow-hidden py-24 md:py-32">
@@ -41,23 +86,7 @@ export const Project = () => {
                     </StaggerItem>
                 </StaggerGroup>
 
-                <StaggerGroup className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:gap-8" stagger={0.15}>
-                    {highlightedProjects.map((project, index) => (
-                        <StaggerItem key={project.id} y={40} className="h-full">
-                            <Motion.div
-                                whileHover={{ y: -8 }}
-                                transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                                className="h-full"
-                            >
-                                <ProjectCard
-                                    project={project}
-                                    meta={t.projects.items[index]}
-                                    labels={labels}
-                                />
-                            </Motion.div>
-                        </StaggerItem>
-                    ))}
-                </StaggerGroup>
+                {content}
 
                 <Motion.div
                     className="mt-12 flex justify-center"
